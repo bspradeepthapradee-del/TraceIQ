@@ -404,13 +404,17 @@ Exception in thread "http-nio-8080-exec-4" java.lang.NullPointerException: Canno
         chatHistory: []
       };
 
+      analyzeWithBackend(record, rawText, mode).then(showAnalysis);
+    }
+
+    function showAnalysis(record) {
       currentAnalysis = record;
       saveAnalysisToStorage(record);
       refreshDashboardStatsAndHistory();
       renderAnalysisResults(record);
       navigateSection('analysis-results');
-      showToast(isHealthy ? 'Analysis complete: No errors detected!' : `Root cause identified: ${record.category}`);
-      syncBackendIfAvailable(record);
+      showToast(record.isHealthy ? 'Analysis complete: No errors detected!' : `Root cause identified: ${record.category}`);
+
     }
 
     function renderAnalysisResults(r) {
@@ -919,17 +923,81 @@ Exception in thread "http-nio-8080-exec-4" java.lang.NullPointerException: Canno
     }
 
     // =========================================================================
-    // OPTIONAL SPRING BOOT BACKEND SYNC (Silent Graceful Fallback)
+    // JAVA BACKEND ANALYSIS (falls back to the browser rules if unavailable)
     // =========================================================================
-    async function syncBackendIfAvailable(record) {
-      try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 1500);
-        await fetch('/api/health', { signal: controller.signal });
-        clearTimeout(timer);
-      } catch {
-        // Standalone browser mode active
+    const CLIENT_KEY = 'traceiq_client_v1';
+    const BACKEND_MODES = { LOG_ANALYSIS: 'log', CODE_TRACE: 'code', PERFORMANCE: 'performance', SECURITY: 'security' };
+
+    function getClientId() {
+      let id = localStorage.getItem(CLIENT_KEY);
+      if (!id) {
+        id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+        localStorage.setItem(CLIENT_KEY, id);
       }
+      return id;
+    }
+
+    // Indent untimestamped lines (exception names etc.) so the server keeps them with the event above.
+    function joinContinuationLines(text) {
+      const starts = /^\s*(\{|\[?\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2})/;
+      let seen = false;
+      return text.split(/\r?\n/).map(line => {
+        if (starts.test(line)) { seen = true; return line; }
+        return seen && line.trim() ? '    ' + line : line;
+      }).join('\n');
+    }
+
+    async function analyzeWithBackend(record, rawText, mode) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4000);
+      try {
+        const res = await fetch('/api/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Client-Id': getClientId() },
+          body: JSON.stringify({ logs: joinContinuationLines(rawText), mode: BACKEND_MODES[mode] || 'log', title: record.title }),
+          signal: controller.signal
+        });
+        if (!res.ok) return record;
+        const data = await res.json();
+        // Nothing found by the server: keep the browser result (healthy, or warnings only).
+        return data.causes && data.causes.length ? mergeBackendResult(record, data) : record;
+      } catch {
+        return record; // Standalone browser mode
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function mergeBackendResult(record, data) {
+      const [top, ...others] = data.causes;
+      const level = v => String(v).toUpperCase();
+      const detected = c => c.detected_by === 'ml' ? 'machine learning (Naive Bayes)' : 'rule matching';
+      const describe = c => `${c.category} issue found by ${detected(c)}: ${c.occurrences} occurrence(s) in ${c.services.join(', ')}. Priority score ${c.score}.`;
+      // Input without timestamps arrives as one block, so keep the line-by-line evidence from the browser.
+      const unstructured = data.services.length === 1 && data.services[0].service === 'stack-trace';
+      const severityCounts = { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0 };
+      data.causes.forEach(c => { severityCounts[level(c.priority)] += 1; });
+
+      return {
+        ...record,
+        isHealthy: false,
+        severity: level(data.severity),
+        category: top.cause,
+        rootCauseTitle: top.cause,
+        rootCauseDesc: describe(top),
+        evidence: unstructured && record.evidence.length ? record.evidence : top.evidence,
+        timeline: unstructured ? record.timeline : data.timeline.slice(0, 8).map(e => ({
+          time: e.ts,
+          text: `${e.level} [${e.service}] ${e.msg}`.slice(0, 180),
+          isCritical: !/^WARN/.test(e.level)
+        })),
+        relatedPatterns: others.map(c => ({ category: c.cause, severity: level(c.priority), explanation: describe(c) })),
+        suggestions: [...new Set(data.causes.map(c => c.suggested_fix))],
+        confidenceNote: `Analyzed by the Java engine using ${detected(top)} (confidence ${Math.round(top.confidence * 100)}%). Verify against live infrastructure metrics before applying production changes.`,
+        services: unstructured ? record.services : data.services.map(x => x.service),
+        errorLineCount: record.errorLineCount || data.summary.failures,
+        severityCounts
+      };
     }
 
     function escapeHtml(str) {

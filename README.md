@@ -27,9 +27,9 @@ Other devices on your network: `http://<your-ip>:8080` (allow the port in your f
 No Java? Open `frontend/index.html` directly in a browser. Analysis, history and PDF reports all run in the browser.
 
 ## How it works
-- The analysis (rules engine, follow-up Q&A, PDF/TXT reports) runs in the browser, in `frontend/js/app.js`.
+- The page sends each analysis to the Java engine (`POST /api/analyze`). Follow-up Q&A and PDF/TXT reports run in
+  the browser. If the server is unavailable, the browser rules in `frontend/js/app.js` are used instead.
 - History is saved in each visitor's own browser (localStorage), so visitors never see each other's analyses.
-- The backend serves the frontend and answers `GET /api/health`. It also keeps an older unauthenticated API
-  (`/api/analyze`, `/api/history`, `/api/train`, `/api/sample`, `/api/rules`, `/api/model`) that the page does not use.
-  If you host publicly, block `/api/train` at your proxy or remove it from `Main.java`.
+- The server also saves each submitted log under `backend/data/history`, grouped by an anonymous browser id.
+  Do not submit logs containing secrets. If you host publicly, block `/api/train` or remove it from `Main.java`.
 - Needs internet on first load for Tailwind CSS, jsPDF and Google Fonts (CDN links in `index.html`).

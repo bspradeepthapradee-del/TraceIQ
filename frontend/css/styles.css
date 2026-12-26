@@ -1,0 +1,8 @@
+/* TraceIQ custom styles. Most styling comes from Tailwind classes in index.html. */
+html { scroll-behavior: smooth; }
+textarea { tab-size: 4; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #94a3b8aa; border-radius: 8px; }
+.dark ::-webkit-scrollbar-thumb { background: #475569aa; }
+:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

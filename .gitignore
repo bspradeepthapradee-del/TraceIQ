@@ -1,0 +1,6 @@
+backend/out/
+backend/data/history/
+*.class
+.idea/
+.vscode/
+.DS_Store

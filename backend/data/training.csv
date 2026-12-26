@@ -1,0 +1,99 @@
+label,text
+Database,query execution exceeded timeout on primary replica
+Database,deadlock detected between two transactions
+Database,too many connections to the database server
+Database,slow query log entry full table scan
+Database,unique constraint violation on insert
+Database,transaction rolled back due to lock wait timeout
+Database,replication lag on read replica increasing
+Database,cannot acquire connection from the pool
+Database,database migration failed column already exists
+Database,index corruption detected on table
+Database,foreign key constraint failed on delete
+Database,sql syntax error near select statement
+Database,cursor closed while reading result set
+Database,postgres connection reset by peer
+Network,dns resolution failed for host name
+Network,tls handshake failed certificate unknown
+Network,socket hang up while waiting for response
+Network,connection reset by peer during transfer
+Network,network is unreachable from this host
+Network,read timeout while calling remote host
+Network,packet loss detected on interface
+Network,no route to host from gateway
+Network,ssl certificate has expired
+Network,proxy returned bad response
+Network,firewall blocked outgoing connection
+Network,connect timeout reaching service endpoint
+Network,websocket connection dropped unexpectedly
+Network,tcp keepalive timeout on idle connection
+Resource,gc overhead limit exceeded
+Resource,cpu usage above ninety percent for five minutes
+Resource,too many open files file descriptor limit reached
+Resource,thread pool saturated no free workers
+Resource,container killed memory limit reached
+Resource,swap usage high system is thrashing
+Resource,disk write failed quota exceeded
+Resource,heap usage growing continuously possible leak
+Resource,request queue full rejecting new work
+Resource,inode limit reached on volume
+Resource,out of native memory allocation failed
+Resource,load average critical on node
+Resource,worker process terminated by signal killed
+Resource,buffer overflow in memory pool
+Code defect,unexpected exception in request handler
+Code defect,index out of range accessing array element
+Code defect,failed to parse json unexpected token
+Code defect,assertion failed invalid state in function
+Code defect,division by zero in calculation routine
+Code defect,class cast exception converting object type
+Code defect,infinite loop detected in retry logic
+Code defect,stack overflow caused by recursion
+Code defect,illegal argument passed to method
+Code defect,unhandled promise rejection in callback
+Code defect,concurrent modification of collection while iterating
+Code defect,null value returned where object required
+Code defect,unsupported operation on immutable list
+Code defect,serialization error cannot encode object
+Security,invalid credentials signature verification failed
+Security,permission denied access token rejected
+Security,jwt token signature mismatch
+Security,too many failed login attempts account locked
+Security,csrf token missing from request
+Security,certificate revoked by authority
+Security,api key not recognised for this client
+Security,access denied role lacks required privilege
+Security,session expired please sign in again
+Security,suspicious request blocked by filter
+Security,oauth refresh token invalid
+Security,password hash verification failed
+Security,cors policy blocked request origin
+Security,encryption key not found in vault
+Configuration,property not found in settings file
+Configuration,feature flag misconfigured wrong port in settings
+Configuration,environment variable not set for service
+Configuration,invalid value for configuration key
+Configuration,yaml parse error in application settings
+Configuration,missing secret for database password
+Configuration,wrong profile active production settings loaded
+Configuration,bind address already in use configured port
+Configuration,template file not found at configured path
+Configuration,timeout value must be a positive number
+Configuration,unknown option in config file ignored
+Configuration,log directory path does not exist
+Configuration,cron expression invalid in scheduler settings
+Configuration,default region setting missing
+Dependency,downstream api returned error response
+Dependency,payment gateway failed to respond retries exhausted
+Dependency,message queue consumer lag broker error
+Dependency,third party service returned bad gateway
+Dependency,circuit breaker open for inventory service
+Dependency,kafka broker not available leader election
+Dependency,cache server unavailable falling back to source
+Dependency,email provider rejected the request
+Dependency,upstream service responded with server error
+Dependency,rate limit hit calling external provider
+Dependency,webhook delivery failed endpoint returned error
+Dependency,search cluster red status shards unassigned
+Dependency,remote api version no longer supported
+Dependency,retries exhausted waiting for dependent service

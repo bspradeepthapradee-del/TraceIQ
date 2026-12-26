@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TraceIQ — AI-Powered Software Failure Root Cause Analyzer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/tailwind-config.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-blue-600 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. LANDING PAGE VIEW                                                  -->
+  <!-- ===================================================================== -->
+  <div id="landingView" class="min-h-screen flex flex-col">
+    <!-- Landing Navbar -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <!-- Custom TraceIQ Orbital Q Logo -->
+          <div class="flex items-center px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 shadow-md">
+            <svg class="h-8 w-auto" viewBox="0 0 265 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TraceIQ Smarter Debugging Logo">
+              <defs>
+                <linearGradient id="tiqOrbitGrad1" x1="175" y1="8" x2="245" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.1" />
+                  <stop offset="45%" stop-color="#6366F1" />
+                  <stop offset="80%" stop-color="#A855F7" />
+                  <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.2" />
+                </linearGradient>
+                <radialGradient id="tiqDotGlow1" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0%" stop-color="#E0E7FF" />
+                  <stop offset="45%" stop-color="#A855F7" />
+                  <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <!-- Orbital Arc around Q -->
+              <path d="M188 18C197 9 211 6 225 11C241 17 250 35 244 51C238 66 221 73 205 68C195 65 188 58 184 50" stroke="url(#tiqOrbitGrad1)" stroke-width="2" stroke-linecap="round" />
+              <!-- Glowing Orbital Node -->
+              <circle cx="241" cy="24" r="6.5" fill="url(#tiqDotGlow1)" />
+              <circle cx="241" cy="24" r="2.6" fill="#C4B5FD" />
+              <!-- Geometric Wordmark TRACEIQ -->
+              <text x="10" y="42" fill="#F8FAFC" font-family="Inter, system-ui, sans-serif" font-weight="300" font-size="27" letter-spacing="7.5">TRACEIQ</text>
+              <!-- Subtitle SMARTER DEBUGGING -->
+              <text x="12" y="59" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="7.5" letter-spacing="3.4">SMARTER DEBUGGING</text>
+            </svg>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="#features" class="hidden md:inline-block text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 rounded-lg transition">Features</a>
+          <a href="#how-it-works" class="hidden md:inline-block text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 rounded-lg transition">How It Works</a>
+          <a href="#benefits" class="hidden md:inline-block text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 rounded-lg transition">Benefits</a>
+          <button onclick="openDashboard('overview')" class="bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition">
+            Get Started
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-1">
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/70 text-blue-700 dark:text-blue-300 text-xs font-semibold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              AI-Powered Software Failure Root Cause Analyzer
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+              Understand Failures.<br />
+              <span class="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">Find Root Causes.</span><br />
+              Debug Smarter.
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+              Modern applications span interconnected services, databases, and APIs where one failure triggers cascading errors. TraceIQ preprocesses raw logs, separates primary root causes from downstream noise, extracts exact evidence timelines, and guides developers to fast resolution.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button onclick="openDashboard('overview')" class="bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg shadow-blue-600/25 flex items-center gap-2.5 text-base transition">
+                <span>Get Started</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+              <button onclick="openDashboardAndLoadSample()" class="bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold px-6 py-3.5 rounded-xl transition text-base">
+                Try Live Sample Log
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Zero API Key Setup</span>
+              <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Evidence-Grounded RCA</span>
+              <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Interactive Follow-up AI &amp; PDF Reports</span>
+            </div>
+          </div>
+
+          <!-- Interactive Terminal Preview Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden text-slate-200">
+              <div class="px-4 py-3 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                  <span class="ml-2 text-xs font-mono text-slate-400">checkout-prod-failure.log</span>
+                </div>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">CRITICAL · RCA READY</span>
+              </div>
+              <div class="p-5 font-mono text-xs space-y-2 leading-relaxed">
+                <div class="text-slate-400">10:14:01 INFO  [CheckoutController] Order ORD-1042</div>
+                <div class="text-rose-400 bg-rose-950/40 px-2.5 py-1.5 rounded-lg border border-rose-800/50">
+                  10:14:03 ERROR [OrderService] DatabaseTimeoutException: Connection pool exhausted (30000ms)
+                </div>
+                <div class="text-amber-300">10:14:04 WARN  [PaymentService] Upstream dependency unavailable</div>
+                <div class="text-slate-400">10:14:06 ERROR [CheckoutController] Checkout failed</div>
+                <div class="mt-4 p-3.5 rounded-xl bg-blue-950/50 border border-blue-800/60 font-sans">
+                  <div class="text-xs font-bold text-blue-300 uppercase tracking-wider mb-1">Probable Root Cause Identified</div>
+                  <p class="text-xs text-slate-200 leading-relaxed">
+                    <strong>Database Connection Pool Exhaustion</strong> in <code class="text-cyan-300">OrderService</code> initiated the cascade. Later payment and checkout failures are downstream symptoms.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Features Section -->
+      <section id="features" class="py-16 bg-white dark:bg-slate-900/60 border-y border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Core Capabilities</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1 text-slate-900 dark:text-white">Built for Real Failure Investigation</h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base">Every module answers what went wrong, why it happened, which log entries prove it, and how to fix it.</p>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="w-10 h-10 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4 font-bold text-lg">01</div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Hybrid Root Cause Engine</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Combines deterministic pattern correlation with AI diagnostic synthesis to isolate root causes from secondary errors.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="w-10 h-10 rounded-xl bg-cyan-600/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-4 font-bold text-lg">02</div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Code, Perf &amp; Security Modes</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Dedicated workspaces for stack trace inspection, latency/resource bottleneck detection, and security anomaly auditing.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="w-10 h-10 rounded-xl bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4 font-bold text-lg">03</div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Context-Aware Follow-up Q&amp;A</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Ask targeted questions grounded strictly in your active log evidence—never fabricated data.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="w-10 h-10 rounded-xl bg-amber-600/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4 font-bold text-lg">04</div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">History &amp; PDF Reports</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Reopen past investigations anytime and export structured PDF engineering reports in one click.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works (5-Step Working Methodology) -->
+      <section id="how-it-works" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Working Methodology</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1 text-slate-900 dark:text-white">How TraceIQ Works</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-bold text-blue-600 dark:text-blue-400">STEP 1</span>
+            <h3 class="font-bold text-base mt-1">Input</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">Upload `.log`/`.txt` files or paste raw stack traces and system logs.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">STEP 2</span>
+            <h3 class="font-bold text-base mt-1">Preprocessing</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">Extracts timestamps, service components, error levels, and stack frames.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-bold text-cyan-600 dark:text-cyan-400">STEP 3</span>
+            <h3 class="font-bold text-base mt-1">AI &amp; Rule Analysis</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">Classifies failure signatures and correlates event sequences across components.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-bold text-amber-600 dark:text-amber-400">STEP 4</span>
+            <h3 class="font-bold text-base mt-1">Root Cause ID</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">Separates initiating failures from cascading downstream symptoms with confidence notes.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">STEP 5</span>
+            <h3 class="font-bold text-base mt-1">Output &amp; Debugging</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">Delivers clear explanations, actionable fixes, interactive Q&amp;A, and PDF reports.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits Section -->
+      <section id="benefits" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5">
+              <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Why TraceIQ</span>
+              <h2 class="text-2xl sm:text-3xl font-bold mt-2">Eliminate Manual Log Fatigue</h2>
+              <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                Instead of manually scanning thousands of lines across distributed microservices, TraceIQ turns raw failure data into structured diagnostic intelligence.
+              </p>
+              <button onclick="openDashboard('overview')" class="mt-6 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-xl transition">
+                Launch TraceIQ Workspace
+              </button>
+            </div>
+            <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-slate-800/70 border border-slate-700/80">
+                <h3 class="font-bold text-base text-white">Faster Mean Time to Resolution</h3>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Pinpoints the earliest triggering fault in seconds instead of hours of manual timestamp comparison.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-slate-800/70 border border-slate-700/80">
+                <h3 class="font-bold text-base text-white">Clear Plain-English Explanations</h3>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Makes cryptic Java, Python, Node, and database stack traces accessible to every developer.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-slate-800/70 border border-slate-700/80">
+                <h3 class="font-bold text-base text-white">Zero Hallucinated Evidence</h3>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Every claim links directly to verbatim lines in your log, explicitly flagging when data is insufficient.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-slate-800/70 border border-slate-700/80">
+                <h3 class="font-bold text-base text-white">Audit-Ready Documentation</h3>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Generates downloadable PDF incident reports ready for post-mortems, faculty demos, and team reviews.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+      TraceIQ — AI-Powered Software Failure Root Cause Analyzer · Understand Failures. Find Root Causes. Debug Smarter.
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. APPLICATION DASHBOARD VIEW                                         -->
+  <!-- ===================================================================== -->
+  <div id="dashboardView" class="hidden min-h-screen flex flex-col">
+    <!-- Top Dashboard Header: Hamburger ONLY at top-left, Theme Toggle ONLY at top-right -->
+    <header class="sticky top-0 z-30 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button id="hamburgerBtn" onclick="toggleSidebar()" aria-label="Open navigation menu" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <button onclick="showLanding()" class="flex items-center gap-3 text-left group">
+          <div class="flex items-center px-2.5 py-1 rounded-xl bg-slate-950 border border-slate-800 shadow-sm group-hover:border-indigo-500/60 transition">
+            <svg class="h-7 w-auto" viewBox="0 0 265 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TraceIQ Logo">
+              <defs>
+                <linearGradient id="tiqOrbitGrad2" x1="175" y1="8" x2="245" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.1" />
+                  <stop offset="45%" stop-color="#6366F1" />
+                  <stop offset="80%" stop-color="#A855F7" />
+                  <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.2" />
+                </linearGradient>
+              </defs>
+              <path d="M188 18C197 9 211 6 225 11C241 17 250 35 244 51C238 66 221 73 205 68C195 65 188 58 184 50" stroke="url(#tiqOrbitGrad2)" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="241" cy="24" r="3" fill="#C4B5FD" />
+              <text x="10" y="42" fill="#F8FAFC" font-family="Inter, system-ui, sans-serif" font-weight="300" font-size="27" letter-spacing="7.5">TRACEIQ</text>
+              <text x="12" y="59" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="7.5" letter-spacing="3.4">SMARTER DEBUGGING</text>
+            </svg>
+          </div>
+          <div class="hidden sm:block">
+            <span id="headerSectionLabel" class="block text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Overview</span>
+            <span id="backendStatusPill" class="block text-[10px] font-medium text-slate-500 dark:text-slate-400">Diagnostic Engine Ready</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Light / Dark Mode Toggle ONLY at Top-Right -->
+      <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Light or Dark Mode" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2 transition">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">Dark Mode</span>
+      </button>
+    </header>
+
+    <!-- Overlay Scrim -->
+    <div id="sidebarOverlay" onclick="closeSidebar()" class="fixed inset-0 top-16 bg-slate-950/50 backdrop-blur-[1px] z-40 hidden transition-opacity"></div>
+
+    <!-- Overlay Sidebar Drawer (Exact 10 sections in required order) -->
+    <aside id="sidebarDrawer" aria-label="Dashboard Navigation" class="fixed top-16 left-0 bottom-0 w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl z-50 transform -translate-x-full transition-transform duration-200 ease-out flex flex-col justify-between overflow-y-auto">
+      <div class="p-3.5">
+        <div class="px-3 py-2 text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Diagnostic Workspace</div>
+        <nav id="sidebarNav" class="space-y-1 mt-1">
+          <button data-sec="overview" onclick="navigateSection('overview')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition">
+            <span class="w-5 text-center">🏠</span><span>1. Overview</span>
+          </button>
+          <button data-sec="log-analysis" onclick="navigateSection('log-analysis')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition">
+            <span class="w-5 text-center">📄</span><span>2. Log Analysis</span>
+          </button>
+          <button data-sec="code-trace" onclick="navigateSection('code-trace')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition">
+            <span class="w-5 text-center">💻</span><span>3. Code Trace</span>
+          </button>
+          <button data-sec="performance" onclick="navigateSection('performance')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition">
+            <span class="w-5 text-center">⚡</span><span>4. Performance Analysis</span>
+          </button>
+          <button data-sec="security" onclick="navigateSection('security')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition">
+            <span class="w-5 text-center">🛡️</span><span>5. Security Analysis</span>
+          </button>
+          <button data-sec="analysis-results" onclick="navigateSection('analysis-results')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition">
+            <span class="w-5 text-center">📊</span><span>6. Analysis Results</span>
+          </button>
+          <button data-sec="follow-up" onclick="navigateSection('follow-up')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition">
+            <span class="w-5 text-center">💬</span><span>7. Follow-up Questions</span>
+          </button>
+          <button data-sec="history" onclick="navigateSection('history')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition">
+            <span class="w-5 text-center">🕒</span><span>8. Analysis History</span>
+          </button>
+          <button data-sec="reports" onclick="navigateSection('reports')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition">
+            <span class="w-5 text-center">📑</span><span>9. Reports</span>
+          </button>
+          <button data-sec="help" onclick="navigateSection('help')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition">
+            <span class="w-5 text-center">❓</span><span>10. Help</span>
+          </button>
+        </nav>
+      </div>
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+        <button onclick="showLanding()" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition">
+          ← Back to Landing Page
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Container (Shows ONLY ONE active section at a time) -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+      <!-- =============================================================== -->
+      <!-- SECTION 1: OVERVIEW                                             -->
+      <!-- =============================================================== -->
+      <section id="sec-overview" class="dash-section space-y-6">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                TraceIQ Diagnostic Engine Ready
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Welcome to TraceIQ</h1>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Upload or paste application logs, stack traces, or performance metrics to pinpoint probable root causes, inspect evidence timelines, and get step-by-step debugging recommendations immediately.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <button onclick="navigateSection('log-analysis')" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-3 rounded-xl shadow-md shadow-blue-600/20 text-sm transition flex items-center gap-2">
+                <span>+ New Log Analysis</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid sm:grid-cols-3 gap-4 sm:gap-6">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Analyses Performed</div>
+            <div id="kpiTotal" class="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">0</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Stored persistently in workspace</div>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Successful Diagnoses</div>
+            <div id="kpiSuccess" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2">0</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Root cause &amp; evidence extracted</div>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Failed / Critical Issues</div>
+            <div id="kpiCritical" class="text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-2">0</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">High or Critical severity findings</div>
+          </div>
+        </div>
+
+        <!-- How TraceIQ Works + Recent Activity -->
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-bold text-base text-slate-900 dark:text-white">Recent Analysis Activity</h2>
+              <button onclick="navigateSection('history')" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">View All History →</button>
+            </div>
+            <div id="overviewRecentList" class="space-y-3">
+              <div class="text-sm text-slate-500 dark:text-slate-400 py-6 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
+                No analyses performed yet. Click <strong>New Log Analysis</strong> to begin.
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+            <h2 class="font-bold text-base text-slate-900 dark:text-white">How TraceIQ Investigates</h2>
+            <ol class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex gap-3">
+                <span class="w-6 h-6 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold flex items-center justify-center shrink-0">1</span>
+                <span><strong>Log Preprocessing:</strong> Parses timestamps, log severity levels, service tags, and exception stack frames.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="w-6 h-6 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold flex items-center justify-center shrink-0">2</span>
+                <span><strong>Root Cause Correlation:</strong> Separates the earliest initiating failure from cascading downstream errors.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="w-6 h-6 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold flex items-center justify-center shrink-0">3</span>
+                <span><strong>Evidence &amp; Action Plan:</strong> Highlights verbatim log lines, builds a timeline, and suggests practical fixes.</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 2: LOG ANALYSIS (Core Feature)                          -->
+      <!-- =============================================================== -->
+      <section id="sec-log-analysis" class="dash-section hidden space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Core Diagnostic Engine</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Log Analysis</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Upload a log file or paste application logs below to identify probable root causes immediately.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="logTitleInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Analysis Title / Incident Name</label>
+              <input id="logTitleInput" type="text" placeholder="e.g., Order Checkout Service Failure" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-blue-500" />
+            </div>
+            <div>
+              <label for="logEnvInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Environment / Service Context (Optional)</label>
+              <input id="logEnvInput" type="text" placeholder="e.g., Production · Java Spring Boot · PostgreSQL" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-blue-500" />
+            </div>
+          </div>
+
+          <!-- Option A: Upload Logs -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Option A: Upload Log File (.log, .txt, .json, .csv, .xml)</label>
+            <div id="logDropZone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 rounded-2xl p-6 text-center bg-slate-50/70 dark:bg-slate-950/50 transition cursor-pointer" onclick="document.getElementById('logFileInput').click()">
+              <input id="logFileInput" type="file" accept=".txt,.log,.json,.csv,.xml,.out,.err" class="hidden" onchange="handleLogFileSelect(event)" />
+              <div class="text-sm font-semibold text-slate-800 dark:text-slate-200">Click to select a log file or drag &amp; drop here</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Supports text-based log files up to 10 MB</div>
+              <div id="logFileBadge" class="hidden mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 text-xs font-semibold"></div>
+            </div>
+          </div>
+
+          <!-- Option B: Paste Logs -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="logTextarea" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Option B: Paste Logs or Stack Trace</label>
+              <button type="button" onclick="loadSampleLog('checkout')" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">Load Sample Failure Log</button>
+            </div>
+            <textarea id="logTextarea" rows="10" placeholder="Paste your application logs, timestamps, exception stack traces, or error output here..." class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs leading-relaxed focus:outline-none focus:border-blue-500"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button id="analyzeLogsBtn" onclick="runDiagnosticAnalysis('LOG_ANALYSIS')" class="bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold px-6 py-3 rounded-xl shadow-md shadow-blue-600/20 text-sm transition flex items-center gap-2">
+              <span>Analyze Logs</span>
+            </button>
+            <button type="button" onclick="loadSampleLog('healthy')" class="px-4 py-3 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-950/70 text-xs font-semibold transition">
+              Sample Healthy Log (0 Errors)
+            </button>
+            <button type="button" onclick="loadSampleLog('memory')" class="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition">
+              Sample OOM Crash
+            </button>
+            <button type="button" onclick="clearLogForm()" class="px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition">
+              Clear Form
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 3: CODE TRACE                                           -->
+      <!-- =============================================================== -->
+      <section id="sec-code-trace" class="dash-section hidden space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Static Code &amp; Stack Inspection</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Code Trace Analysis</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Paste source code snippets or exception stack traces to inspect suspicious lines, null-safety risks, and failure points.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="codeTraceInput" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Source Code Snippet or Stack Trace</label>
+            <button type="button" onclick="loadSampleCodeTrace()" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Load Sample Java NullPointer Trace</button>
+          </div>
+          <textarea id="codeTraceInput" rows="11" placeholder="Paste Java, Python, JavaScript, C++, or SQL source code and/or stack trace lines here..." class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs leading-relaxed focus:outline-none focus:border-indigo-500"></textarea>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="runDiagnosticAnalysis('CODE_TRACE')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md shadow-indigo-600/20 text-sm transition">
+              Inspect Code &amp; Trace
+            </button>
+            <button onclick="document.getElementById('codeTraceInput').value=''" class="px-4 py-3 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              Clear
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Note: TraceIQ performs static pattern and trace inspection; it does not execute untrusted code in a sandbox.</p>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 4: PERFORMANCE ANALYSIS                                 -->
+      <!-- =============================================================== -->
+      <section id="sec-performance" class="dash-section hidden space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Latency &amp; Resource Bottlenecks</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Performance Analysis</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Analyze logs containing response durations, timeouts, GC pauses, thread pool saturation, or resource pressure.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="perfInput" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Performance / Latency Logs</label>
+            <button type="button" onclick="loadSamplePerfLog()" class="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline">Load Sample Latency &amp; Pool Exhaustion Log</button>
+          </div>
+          <textarea id="perfInput" rows="11" placeholder="Paste logs with response times (ms/s), timeout warnings, heap/CPU alerts, or slow query traces..." class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs leading-relaxed focus:outline-none focus:border-amber-500"></textarea>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="runDiagnosticAnalysis('PERFORMANCE')" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md shadow-amber-600/20 text-sm transition">
+              Analyze Performance
+            </button>
+            <button onclick="document.getElementById('perfInput').value=''" class="px-4 py-3 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              Clear
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">TraceIQ extracts only actual latency and resource metrics present in your supplied logs—no numbers are ever fabricated.</p>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 5: SECURITY ANALYSIS                                    -->
+      <!-- =============================================================== -->
+      <section id="sec-security" class="dash-section hidden space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-rose-600 dark:text-rose-400">Auth &amp; Access Pattern Audit</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Security Analysis</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Inspect logs for repeated authentication failures, 401/403 access denials, permission errors, and anomalous request bursts.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="securityInput" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Authentication &amp; Access Logs</label>
+            <button type="button" onclick="loadSampleSecurityLog()" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">Load Sample Auth &amp; Access-Denied Log</button>
+          </div>
+          <textarea id="securityInput" rows="11" placeholder="Paste authentication logs, API gateway 401/403/429 entries, token validation errors, or permission logs..." class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs leading-relaxed focus:outline-none focus:border-rose-500"></textarea>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="runDiagnosticAnalysis('SECURITY')" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md shadow-rose-600/20 text-sm transition">
+              Run Security Inspection
+            </button>
+            <button onclick="document.getElementById('securityInput').value=''" class="px-4 py-3 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              Clear
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Suspicious indicators are flagged with defensive investigation steps rather than claiming a confirmed security breach.</p>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 6: ANALYSIS RESULTS                                     -->
+      <!-- =============================================================== -->
+      <section id="sec-analysis-results" class="dash-section hidden space-y-6">
+        <div id="resultsEmptyState" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 mx-auto flex items-center justify-center text-xl font-bold">📊</div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">No Analysis Selected Yet</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">Run a Log Analysis, Code Trace, Performance Analysis, or Security Analysis—or reopen a saved session from History.</p>
+          <button onclick="navigateSection('log-analysis')" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition">Go to Log Analysis</button>
+        </div>
+
+        <div id="resultsContent" class="hidden space-y-6">
+          <!-- Top Summary Banner -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <span id="resIdBadge" class="font-mono bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-md">ID: --</span>
+                  <span>•</span>
+                  <span id="resModeBadge">LOG ANALYSIS</span>
+                  <span>•</span>
+                  <span id="resTimestamp">--</span>
+                </div>
+                <h1 id="resTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-2">Analysis Report</h1>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span id="resSeverityBadge" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide uppercase">CRITICAL</span>
+                <button onclick="navigateSection('follow-up')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">Ask Follow-up AI</button>
+                <button onclick="downloadPdfReport()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition">Download PDF</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- A. Probable Root Cause & B. Error Classification -->
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div id="resRootCauseCard" class="lg:col-span-8 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-l-rose-500 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+              <div id="resRootCauseHeader" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                <span>A. Probable Root Cause</span>
+              </div>
+              <div id="healthyBannerBox" class="hidden p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <div>
+                  <div class="text-sm font-extrabold text-emerald-800 dark:text-emerald-200">No Errors Detected — System Operating Normally</div>
+                  <p class="text-xs text-emerald-700 dark:text-emerald-300 mt-0.5 leading-relaxed">
+                    TraceIQ inspected every line of your supplied logs and found zero errors, exceptions, warnings, or failure indicators. All logged operations completed cleanly.
+                  </p>
+                </div>
+              </div>
+              <h2 id="resRootCauseTitle" class="text-lg font-bold text-slate-900 dark:text-white">--</h2>
+              <p id="resRootCauseDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">--</p>
+            </div>
+            <div class="lg:col-span-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">B. Error Classification</div>
+              <div id="resClassification" class="text-base font-bold text-slate-900 dark:text-white">--</div>
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 space-y-1">
+                <div><strong>C. Severity Level:</strong> <span id="resSeverityText">--</span></div>
+                <div><strong>Lines Scanned:</strong> <span id="resLineCount">0</span> (<span id="resErrorCount">0</span> error/warn lines)</div>
+                <div><strong>Engine:</strong> Hybrid Rule + AI Diagnostic Correlator</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- D. Supporting Evidence & E. Event Timeline -->
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">D. Supporting Log Evidence</div>
+              <div id="resEvidenceList" class="space-y-2 font-mono text-xs"></div>
+            </div>
+
+            <div class="lg:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">E. Chronological Event Timeline</div>
+              <div id="resTimelineList" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- Visual Analytics Graphs & Component Relationship Flow -->
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Error Categories Breakdown</div>
+              <div class="flex flex-col sm:flex-row lg:flex-col items-center gap-5 pt-1">
+                <div id="categoryDonutChart" class="relative w-32 h-32 rounded-full shrink-0 shadow-inner" style="background: conic-gradient(#e11d48 0% 100%);">
+                  <div class="absolute inset-6 rounded-full bg-white dark:bg-slate-900 flex flex-col items-center justify-center text-center">
+                    <span id="donutTotalCount" class="text-lg font-extrabold text-slate-900 dark:text-white leading-none">0</span>
+                    <span class="text-[10px] font-semibold uppercase text-slate-400 mt-1">Signals</span>
+                  </div>
+                </div>
+                <div id="categoryDonutLegend" class="w-full space-y-2 text-xs"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Severity Distribution</div>
+              <div id="severityBarChart" class="h-44 flex items-end justify-between gap-3 pt-4 pb-2 px-2 border-b border-slate-200 dark:border-slate-800"></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Distribution of matched failure patterns across CRITICAL, HIGH, MEDIUM, and LOW levels.</p>
+            </div>
+
+            <div class="lg:col-span-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Component Relationship Flow</div>
+              <div id="componentFlowDiagram" class="space-y-2.5 pt-1"></div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Observed service/component tags ordered as encountered in the supplied logs.</p>
+            </div>
+          </div>
+
+          <!-- F. Related Error Patterns & G. Debugging Suggestions -->
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">F. Related &amp; Cascading Error Patterns</div>
+              <div id="resRelatedPatterns" class="space-y-2.5 text-sm"></div>
+            </div>
+
+            <div class="lg:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">G. Recommended Debugging Suggestions</div>
+              <ul id="resSuggestionsList" class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5"></ul>
+            </div>
+          </div>
+
+          <!-- H. Confidence and Limitations + Service Components -->
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 rounded-2xl bg-slate-100/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">H. Confidence &amp; Diagnostic Limitations</div>
+              <p id="resConfidenceText" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">--</p>
+            </div>
+            <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Detected Components / Services</div>
+              <div id="resComponentsList" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 7: FOLLOW-UP QUESTIONS                                  -->
+      <!-- =============================================================== -->
+      <section id="sec-follow-up" class="dash-section hidden space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Evidence-Grounded Assistant</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Follow-up Questions</h1>
+          <p id="followUpContextBanner" class="text-sm text-slate-600 dark:text-slate-400 mt-1">Ask context-aware questions about your active analysis.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+          <!-- Suggested Quick Questions -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="askQuickQuestion('What caused the failure?')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/60 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">What caused the failure?</button>
+            <button onclick="askQuickQuestion('Which log entry indicates the main problem?')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/60 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">Which log entry indicates the main problem?</button>
+            <button onclick="askQuickQuestion('Can you explain the error in simpler words?')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/60 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">Explain in simpler words</button>
+            <button onclick="askQuickQuestion('What should I investigate first?')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/60 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">What should I investigate first?</button>
+            <button onclick="askQuickQuestion('Are these errors connected?')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/60 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">Are these errors connected?</button>
+            <button onclick="askQuickQuestion('What can I do to prevent this issue in the future?')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/60 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">How do I prevent this in the future?</button>
+          </div>
+
+          <!-- Chat Transcript -->
+          <div id="chatMessages" class="h-80 overflow-y-auto p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-200 max-w-2xl">
+              <strong class="text-blue-600 dark:text-blue-400 block mb-1">TraceIQ Assistant</strong>
+              Run or reopen an analysis, then ask any follow-up question. All answers are strictly derived from your analyzed logs and detected evidence.
+            </div>
+          </div>
+
+          <!-- Input Row -->
+          <div class="flex gap-2.5">
+            <input id="followUpInput" type="text" onkeydown="if(event.key==='Enter') submitFollowUp()" placeholder="Ask a question about the root cause, timeline, or debugging steps..." class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-blue-500" />
+            <button onclick="submitFollowUp()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl text-sm transition shrink-0">Send</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 8: ANALYSIS HISTORY                                     -->
+      <!-- =============================================================== -->
+      <section id="sec-history" class="dash-section hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Persistent Investigation Log</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Analysis History</h1>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Reopen any past analysis to view its findings, ask follow-up questions, or download a PDF report.</p>
+          </div>
+          <button onclick="clearAllHistory()" class="px-4 py-2.5 rounded-xl border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-semibold transition">
+            Clear All History
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <th class="py-3.5 px-4">Analysis ID</th>
+                  <th class="py-3.5 px-4">Title / Source</th>
+                  <th class="py-3.5 px-4">Date &amp; Time</th>
+                  <th class="py-3.5 px-4">Error Category</th>
+                  <th class="py-3.5 px-4">Severity</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td colspan="7" class="py-8 text-center text-slate-500 dark:text-slate-400 text-sm">No saved analyses yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 9: REPORTS                                              -->
+      <!-- =============================================================== -->
+      <section id="sec-reports" class="dash-section hidden space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Export &amp; Documentation</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Incident Reports</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Generate and download a professionally formatted PDF root-cause analysis report.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+          <div id="reportPreviewHeader" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <div class="text-sm font-bold text-slate-900 dark:text-white" id="reportActiveTitle">No active analysis selected</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1" id="reportActiveMeta">Run an analysis or reopen one from History to generate a PDF report.</div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button id="btnDownloadPdf" onclick="downloadPdfReport()" class="bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-semibold px-6 py-3 rounded-xl shadow-md shadow-blue-600/20 text-sm transition flex items-center gap-2">
+              <span>Download PDF Report (.pdf)</span>
+            </button>
+            <button id="btnDownloadTxt" onclick="downloadTxtReport()" class="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 text-sm font-semibold transition">
+              Download Plain Text (.txt)
+            </button>
+            <button id="btnCopyReport" onclick="copyReportSummary()" class="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 text-sm font-semibold transition">
+              Copy Report Summary
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- SECTION 10: HELP                                                -->
+      <!-- =============================================================== -->
+      <section id="sec-help" class="dash-section hidden space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">User Guide</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">TraceIQ Help &amp; Documentation</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Everything you need to investigate software failures effectively.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-2">
+            <h3 class="font-bold text-base text-slate-900 dark:text-white">1. What TraceIQ Does</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">TraceIQ analyzes application logs, stack traces, and system events to identify probable root causes, separate primary errors from cascading failures, and recommend actionable debugging steps.</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-2">
+            <h3 class="font-bold text-base text-slate-900 dark:text-white">2. Uploading or Pasting Logs</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Open <strong>Log Analysis</strong> from the top-left menu. Drag and drop a `.log` or `.txt` file (up to 10 MB) or paste raw log text directly, then click <strong>Analyze Logs</strong>.</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-2">
+            <h3 class="font-bold text-base text-slate-900 dark:text-white">3. Specialized Diagnostic Modes</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Use <strong>Code Trace</strong> for source code &amp; stack frames, <strong>Performance Analysis</strong> for latency &amp; resource bottlenecks, and <strong>Security Analysis</strong> for auth failures and access denials.</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-2">
+            <h3 class="font-bold text-base text-slate-900 dark:text-white">4. Follow-up Q&amp;A, History &amp; PDF Reports</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Ask questions in <strong>Follow-up Questions</strong> grounded in your active log, revisit saved investigations in <strong>Analysis History</strong>, and export downloadable PDF reports in <strong>Reports</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-xl"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
